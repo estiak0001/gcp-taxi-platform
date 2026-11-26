@@ -1,0 +1,18 @@
+version: 2
+
+# These models source directly from Google's public NYC taxi dataset rather
+# than from the `raw_trips` table Terraform provisions. The Terraform-managed
+# GCS bucket + raw BigQuery table demonstrate the ingestion-infra pattern
+# (a real pipeline would land vendor files there and load them), but there's
+# no real ingestion job writing to it yet — the public dataset is what this
+# demo's dbt models actually transform, so the project is immediately
+# runnable against real taxi data without standing up an ingestion pipeline
+# first. Point stg_trips.sql at `{{ source('raw', 'yellow_tripdata') }}`
+# instead once a real loader job is populating that table.
+sources:
+  - name: nyc_taxi_public
+    database: bigquery-public-data
+    schema: new_york_taxi_trips
+    tables:
+      - name: tlc_yellow_trips_2016
+      - name: taxi_zone_geom

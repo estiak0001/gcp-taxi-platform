@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_trips
+    columns:
+      - name: pickup_datetime
+        tests: [not_null]
+      - name: fare_amount
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              config:
+                enabled: false  # requires dbt_utils; left disabled to keep this project dependency-free
+
+  - name: stg_zones
+    columns:
+      - name: location_id
+        tests: [unique, not_null]

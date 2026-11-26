@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars (gitignored) and fill in real values.
+
+project_id = "your-gcp-project-id"
+region     = "us-central1"
+environment = "dev"
+
+# Optional — enables a monthly budget alert. Find the billing account ID
+# with: gcloud billing accounts list
+billing_account_id  = ""
+budget_amount_usd   = 10
+budget_alert_emails = []

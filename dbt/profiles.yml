@@ -1,0 +1,24 @@
+gcp_taxi_platform:
+  target: dev
+  outputs:
+    # Local development: uses your own `gcloud auth application-default
+    # login` credentials, no key file needed.
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: "{{ env_var('BQ_STAGING_DATASET', 'taxi_dev_staging') }}"
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 4
+
+    # CI / non-interactive: a downloaded service-account JSON key (the `dbt`
+    # service account Terraform provisions — see terraform/modules/iam).
+    # Never commit the key file itself; it's passed via GCP_SA_KEY_PATH.
+    ci:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: "{{ env_var('BQ_STAGING_DATASET', 'taxi_ci_staging') }}"
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      keyfile: "{{ env_var('GCP_SA_KEY_PATH') }}"
+      threads: 4
